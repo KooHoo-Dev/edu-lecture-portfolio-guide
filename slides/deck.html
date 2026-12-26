@@ -532,7 +532,7 @@ const FiveStruct = () => (
       ))}
     </div>
     <div style={{marginTop:22,background:'var(--indigo-soft)',borderRadius:12,padding:'16px 22px',fontSize:19,color:'var(--indigo-deep)'}}>
-      유형을 고르지 않습니다 — 이 <b>뼈대</b>에 결론 앞 <b>AI 협업</b> 절을 두고, 팀이면 개요 뒤에 <b>[팀]</b>을 붙입니다. 직군을 가르지 않습니다.
+      유형을 고르지 않습니다 — 이 <b>뼈대</b>에 결론 앞 <b>AI 협업</b> 절을 두고, 팀이면 개요 뒤에 <b>[팀]</b>을 붙입니다. 직군을 가르지 않습니다.<br/>번호는 <b>점검하는 틀</b>입니다. 문서에서는 구조를 <b>그 기능의 장 안에서</b> 설명합니다.
     </div>
   </div>
 );
@@ -1048,7 +1048,7 @@ const PromptSteps = () => {
   const steps=[
     {t:'① 기능 설명 (내 입력)', b:`유니티 C#으로 만든 크래프팅 시스템을 설명할게. 재료를 소비해 아이템을 제작하고, 레시피마다 성공 확률이 있어. 실패하면 재료를 절반만 소비해. 클래스는 Manager·Inventory·Recipe·UI가 있고, 결과는 이벤트로 UI에 전달돼.`, g:'AI가 내 설명을 구조화해 이해'},
     {t:'② 다이어그램 요청', b:`방금 설명한 클래스 관계를 Mermaid 클래스 다이어그램으로 그려줘. Manager는 ICraftingService를 구현하고, UI는 구현체가 아니라 인터페이스에 의존하게 해줘(DIP).`, g:'Mermaid 클래스 다이어그램 코드'},
-    {t:'③ 문서 초안 요청', b:`이 크래프팅 시스템의 프로젝트 문서 틀을 '개요 → 시스템 구조 → 핵심 기능 → 고민과 선택 → AI 협업 → 결론(회고)' 순서로 잡아줘. 각 항목에 뭘 채워야 할지 질문으로 적어줘.`, g:'프로젝트 문서 뼈대'},
+    {t:'③ 문서 초안 요청', b:`이 크래프팅 시스템의 프로젝트 문서 틀을 '개요 → 플레이 소개(게임일 때) → 팀과 내 역할(2명 이상일 때) → 기능마다 한 장(구조 → 동작, 이어서 고민과 선택 · 겪은 문제) → AI와 일한 방식 → 회고' 순서로 잡아줘. 각 항목에 뭘 채워야 할지 질문으로 적어줘.`, g:'프로젝트 문서 뼈대'},
   ];
   return (
     <div className="slide" style={{padding:'40px 56px',display:'flex',flexDirection:'column'}}>
@@ -1117,7 +1117,7 @@ const PromptGallery = () => (
     <div className="title-lg" style={{fontSize:30,marginTop:12}}>세 트랙, <span style={{color:'var(--indigo)'}}>바로 쓰는</span> 프롬프트</div>
     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:16,marginTop:18,flex:1}}>
       <PromptCard title="A · Marp 슬라이드" body={`너는 프로젝트 문서 디자이너야. Marp로 "[시스템 구조]" 슬라이드 1장을 만들어줘. 화면 대부분을 다이어그램 이미지가 차지하고, 아래에 핵심 캡션 한 줄만. 코드 블록으로만 답해줘.`}/>
-      <PromptCard title="B · React 포트폴리오" body={`단일 HTML(React CDN + Tailwind CDN)로 프로젝트 상세 페이지를 만들어줘. 개요/구조/기능/회고 섹션. 깔끔·절제, 3색 이내, 반응형. 하나의 .html로만 답해줘.`}/>
+      <PromptCard title="B · React 포트폴리오" body={`단일 HTML(React CDN + Tailwind CDN)로 프로젝트 상세 페이지를 만들어줘. 개요 → 기능마다(코드+설명 → 고른 이유, 구조 그림은 한 번) → 회고 섹션. 깔끔·절제, 3색 이내, 반응형. 하나의 .html로만 답해줘.`}/>
       <PromptCard title="C · Mermaid 다이어그램" body={`다음 관계를 Mermaid classDiagram으로 그려줘. Manager는 ICraftingService를 구현, UI는 인터페이스에 의존(..>). 필드·메서드도 넣고, 코드 블록으로만 답해줘.`}/>
     </div>
     <Note label="팁">대괄호 <b>[ ]</b> 안만 내 프로젝트로 바꿔 끼우면 됩니다. 자세한 프롬프트 모음은 <span className="chip">src/06-prompts.md</span>.</Note>

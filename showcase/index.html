@@ -200,7 +200,7 @@ const DocOverview = () => (
 // 3) 본문 + 다이어그램 + 캡션 ★
 const DocDiagram = () => (
   <div className="doc">
-    <div className="dh2"><span className="n">2.</span>시스템 구조 — 핵심 동작 흐름</div>
+    <div className="dh2"><span className="n">2.1</span>요청과 결과의 흐름</div>
     <p>제작 요청은 <b>UI → Manager → Inventory</b> 순으로 흐릅니다. 아래 시퀀스는 '성공' 케이스에서
       각 객체가 주고받는 메시지의 순서입니다.</p>
     <figure>
@@ -215,7 +215,7 @@ const DocDiagram = () => (
 // 4) 코드 + 설명 ★
 const DocCode = () => (
   <div className="doc">
-    <div className="dh2"><span className="n">3.</span>핵심 기능 — RequestCraft</div>
+    <div className="dh2"><span className="n">2.5</span>제작 한 번의 흐름</div>
     <p>이 기능을 외부(<span className="mono">CraftingUI</span>)에서 쓰려면 <b>RequestCraft(recipeId)</b> 한
       함수만 알면 됩니다. 내부 동작의 심장부는 다음과 같습니다.</p>
     <pre>{`public void RequestCraft(string recipeId)
@@ -244,7 +244,7 @@ const DocCode = () => (
 // 5) 비교 표 + 결정 ★
 const DocCompare = () => (
   <div className="doc">
-    <div className="dh2"><span className="n">4.</span>고민과 선택 — 결과 전파 방식</div>
+    <div className="dh2"><span className="n">3.</span>제작 결과를 어떻게 알릴 것인가</div>
     <p>제작 결과를 UI에 전달하는 방법으로 두 가지를 검토했습니다.</p>
     <table className="d"><tbody>
       <tr><th style={{width:'22%'}}>방식</th><th>장점</th><th>단점</th></tr>
@@ -285,11 +285,11 @@ const DocSteps = () => (
 // 8) 회고 서술
 const DocRetro = () => (
   <div className="doc">
-    <div className="dh2"><span className="n">6.</span>회고</div>
+    <div className="dh2"><span className="n">5.</span>회고</div>
     <p><b>목표는 절반만 이뤘습니다.</b> 새 레시피를 추가할 때 UI 코드 수정은 <b>0줄</b>이 됐고, roll을 주입해
       확률 경로를 <b>단위 테스트로 검증</b>할 수 있게 됐습니다. 다만 레시피가 코드에 있어 기획자는 여전히 직접 고칠 수 없습니다.</p>
     <div className="dh3">규칙이 값 하나에만 있으면 틀려도 드러나지 않았습니다</div>
-    <p>실패해도 재료가 전부 사라지던 문제(3.3)는 소비율 <span className="mono">1.0f</span> 하나 때문이었습니다.
+    <p>실패해도 재료가 전부 사라지던 문제(2.6)는 소비율 <span className="mono">1.0f</span> 하나 때문이었습니다.
       다음에는 규칙을 정하는 시점에 그 규칙의 테스트부터 쓰겠습니다.</p>
     <div className="dh3">로직은 분리했지만 데이터는 분리하지 못했습니다</div>
     <p>레시피를 코드에 적어 둔 탓에 밸런스를 바꾸려면 재빌드가 필요합니다.
